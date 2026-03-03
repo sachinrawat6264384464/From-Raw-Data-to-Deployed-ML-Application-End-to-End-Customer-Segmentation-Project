@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Churn Prediction</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 700px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1e3c72;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-top: 4px;
+        }
+
+        input:focus {
+            border-color: #2a5298;
+            outline: none;
+            box-shadow: 0 0 5px rgba(42,82,152,0.4);
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background: #2a5298;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1e3c72;
+        }
+
+        .result {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Telecom Churn Prediction   (XGBoost)</h2>
+
+    <form action="/predict" method="post">
+        <div class="form-grid">
+
+            <div>
+                <label>Account Length</label>
+                <input type="number" name="Account_length" required>
+            </div>
+
+            <div>
+                <label>Area Code</label>
+                <input type="number" name="Area_code" required>
+            </div>
+
+            <div>
+                <label>International Plan (0/1)</label>
+                <input type="number" name="International_plan" required>
+            </div>
+
+            <div>
+                <label>Voice Mail Plan (0/1)</label>
+                <input type="number" name="Voice_mail_plan" required>
+            </div>
+
+            <div>
+                <label>Number Vmail Messages</label>
+                <input type="number" name="Number_vmail_messages" required>
+            </div>
+
+            <div>
+                <label>Total Day Minutes</label>
+                <input type="number" step="any" name="Total_day_minutes" required>
+            </div>
+
+            <div>
+                <label>Total Day Calls</label>
+                <input type="number" name="Total_day_calls" required>
+            </div>
+
+            <div>
+                <label>Total Day Charge</label>
+                <input type="number" step="any" name="Total_day_charge" required>
+            </div>
+
+            <div>
+                <label>Total Eve Minutes</label>
+                <input type="number" step="any" name="Total_eve_minutes" required>
+            </div>
+
+            <div>
+                <label>Total Eve Calls</label>
+                <input type="number" name="Total_eve_calls" required>
+            </div>
+
+            <div>
+                <label>Total Eve Charge</label>
+                <input type="number" step="any" name="Total_eve_charge" required>
+            </div>
+
+            <div>
+                <label>Total Night Minutes</label>
+                <input type="number" step="any" name="Total_night_minutes" required>
+            </div>
+
+            <div>
+                <label>Total Night Calls</label>
+                <input type="number" name="Total_night_calls" required>
+            </div>
+
+            <div>
+                <label>Total Night Charge</label>
+                <input type="number" step="any" name="Total_night_charge" required>
+            </div>
+
+            <div>
+                <label>Total Intl Minutes</label>
+                <input type="number" step="any" name="Total_intl_minutes" required>
+            </div>
+
+            <div>
+                <label>Total Intl Calls</label>
+                <input type="number" name="Total_intl_calls" required>
+            </div>
+
+            <div>
+                <label>Total Intl Charge</label>
+                <input type="number" step="any" name="Total_intl_charge" required>
+            </div>
+
+            <div>
+                <label>Customer Service Calls</label>
+                <input type="number" name="Customer_service_calls" required>
+            </div>
+
+        </div>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    <div class="result">
+        {{ prediction_text }}
+    </div>
+
+</div>
+
+</body>
+</html>
